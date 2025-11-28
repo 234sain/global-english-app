@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global English App – Aprende inglés con IA | Tutor Alex</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Global English App es una plataforma SaaS con IA para aprender inglés. Practica conversación, pronunciación y simulacros tipo TOEFL/IELTS con tu tutor virtual Alex. Diseñada para estudiantes y profesionales de Latinoamérica." />
+  <meta name="keywords" content="aprender inglés, inglés online, inglés con IA, TOEFL, IELTS, pronunciación en inglés, app para aprender inglés, Global English App, tutor virtual Alex" />
+  <meta name="author" content="Global English App" />
+  <link rel="icon" type="image/png" href="alex-avatar.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Global English App – Aprende inglés con IA" />
+  <meta property="og:description" content="Domina conversación, pronunciación y exámenes internacionales con tu tutor IA Alex. Practica desde tu celular o versión web." />
+  <meta property="og:image" content="alex-avatar.png" />
+  <meta property="og:locale" content="es_PE" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Global English App – Aprende inglés con IA" />
+  <meta name="twitter:description" content="Habla inglés con seguridad practicando con tu tutor IA Alex. Dashboards, simulacros y pronunciación avanzada." />
+  <meta name="twitter:image" content="alex-avatar.png" />
+
+  <style>
+    :root {
+      --bg: #05001a;
+      --bg-alt: #090329;
+      --primary: #4f46e5;
+      --primary-soft: #6366f1;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.22);
+      --text-main: #f9fafb;
+      --text-muted: #a5b4fc;
+      --text-soft: #9ca3af;
+      --card: #0b062b;
+      --card-soft: #0f172a;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --shadow-hero: 0 30px 60px rgba(15, 23, 42, 0.85);
+      --shadow-card: 0 20px 40px rgba(15, 23, 42, 0.9);
+      --border-soft: rgba(129,140,248,0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #312e81 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(5,0,26,0.94), rgba(10,10,38,0.88));
+      border-bottom: 1px solid rgba(129,140,248,0.3);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 10% 0, #38bdf8, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 36px rgba(37,99,235,0.7);
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text-title {
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-size: .95rem;
+    }
+
+    .brand-text-sub {
+      font-size: .75rem;
+      color: var(--text-muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.4rem;
+      font-size: .88rem;
+      align-items: center;
+    }
+
+    .nav a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav a:hover { color: var(--text-main); }
+
+    .btn {
+      border-radius: 999px;
+      padding: .55rem 1.3rem;
+      font-size: .88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 20% 0, #38bdf8, #4f46e5);
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(56,189,248,.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 56px rgba(15,23,42,1);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(129,140,248,0.7);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.7);
+    }
+
+    .btn-soft {
+      background: rgba(15,23,42,0.9);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .btn-soft:hover {
+      background: rgba(15,23,42,1);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 3.4rem 1.5rem 3.2rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top left, rgba(79,70,229,0.65), rgba(15,23,42,0.96));
+      border-radius: 34px;
+      padding: 2.4rem 2.2rem 2.6rem;
+      box-shadow: var(--shadow-hero);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 2.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(139,92,246,0.16), transparent 60%);
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    .hero-left,
+    .hero-right {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: .25rem .7rem;
+      border-radius: 999px;
+      font-size: .72rem;
+      border: 1px solid rgba(191,219,254,0.5);
+      background: rgba(15,23,42,0.85);
+      gap: .4rem;
+      color: var(--text-muted);
+      margin-bottom: .9rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.3);
+    }
+
+    .badge span.strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 .7rem;
+    }
+
+    .hero-title span.accent { color: var(--accent); }
+
+    .hero-subtitle {
+      margin: 0 0 1.6rem;
+      font-size: .98rem;
+      color: var(--text-muted);
+      max-width: 30rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-meta {
+      font-size: .8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      align-items: center;
+    }
+
+    .hero-meta strong { color: #e5e7eb; }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-illustration {
+      position: relative;
+      border-radius: 30px;
+      background: radial-gradient(circle at 0 0, rgba(37,99,235,0.9), rgba(15,23,42,1));
+      padding: 1.4rem 1.2rem 1.2rem;
+      box-shadow: 0 26px 60px rgba(15,23,42,1);
+      width: 100%;
+      max-width: 360px;
+      overflow: hidden;
+      border: 1px solid rgba(129,140,248,0.6);
+    }
+
+    .hero-illustration-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .9rem;
+      font-size: .8rem;
+      color: #e5e7eb;
+    }
+
+    .hero-illustration-user {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+
+    .hero-illustration-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(248,250,252,0.8);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.9);
+      background: #020617;
+    }
+
+    .hero-illustration-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-illustration-name {
+      font-weight: 600;
+    }
+
+    .hero-tagline {
+      font-size: .75rem;
+      color: #c7d2fe;
+    }
+
+    .hero-chat-card {
+      background: rgba(15,23,42,0.96);
+      border-radius: 18px;
+      padding: .9rem;
+      border: 1px solid rgba(148,163,184,0.7);
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      font-size: .8rem;
+      color: #e5e7eb;
+    }
+
+    .hero-bubble {
+      padding: .45rem .65rem;
+      border-radius: 14px;
+      max-width: 92%;
+    }
+
+    .hero-bubble.alex {
+      align-self: flex-start;
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(129,140,248,0.7);
+    }
+
+    .hero-bubble.user {
+      align-self: flex-end;
+      background: radial-gradient(circle at 0 0, #38bdf8, #4f46e5);
+      box-shadow: 0 16px 38px rgba(56,189,248,0.65);
+    }
+
+    .hero-typing {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      font-size: .7rem;
+      color: #9ca3af;
+    }
+
+    .hero-typing span.dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #9ca3af;
+      opacity: .9;
+    }
+
+    .hero-feature-row {
+      max-width: 1120px;
+      margin: 1.9rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1.4rem;
+    }
+
+    .hero-feature-card {
+      background: radial-gradient(circle at 0 0, rgba(79,70,229,0.9), rgba(15,23,42,0.98));
+      border-radius: 22px;
+      padding: 1.05rem 1.15rem 1.15rem;
+      border: 1px solid rgba(129,140,248,0.8);
+      box-shadow: var(--shadow-card);
+      font-size: .86rem;
+    }
+
+    .hero-feature-icon {
+      font-size: 1.3rem;
+      margin-bottom: .5rem;
+    }
+
+    .hero-feature-title {
+      font-weight: 600;
+      margin-bottom: .25rem;
+    }
+
+    .hero-feature-text { color: var(--text-muted); }
+
+    /* GENERIC SECTIONS */
+
+    .section {
+      padding: 3.2rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.1rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: .3rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin: 0 0 .4rem;
+      letter-spacing: -.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: .96rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1.5rem;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.25rem 1.35rem;
+      border: 1px solid rgba(75,85,99,0.8);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.85);
+      font-size: .9rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .5rem;
+    }
+
+    .card-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: .98rem;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      margin: 0.2rem 0 0.8rem;
+      font-size: .86rem;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: var(--text-soft);
+      font-size: .86rem;
+    }
+
+    .bullet-list li {
+      display: flex;
+      gap: .4rem;
+      margin-bottom: .35rem;
+    }
+
+    .bullet-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: .4rem;
+    }
+
+    /* VIDEO DEMO */
+
+    .video-wrapper {
+      border-radius: 24px;
+      border: 1px solid rgba(129,140,248,0.7);
+      padding: 1rem;
+      background: radial-gradient(circle at 0 0, rgba(56,189,248,0.22), rgba(15,23,42,0.98));
+      box-shadow: var(--shadow-card);
+    }
+
+    .video-placeholder {
+      border-radius: 18px;
+      border: 1px dashed rgba(148,163,184,0.7);
+      padding: 2.4rem 1rem;
+      text-align: center;
+      font-size: .9rem;
+      color: var(--text-muted);
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .2rem .6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(129,140,248,0.8);
+      font-size: .75rem;
+      margin-bottom: .7rem;
+    }
+
+    /* SPLIT SECTIONS */
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border-radius: 999px;
+      padding: .12rem .7rem;
+      font-size: .7rem;
+      background: rgba(56,189,248,0.16);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: .6rem;
+      font-weight: 600;
+    }
+
+    .split-title {
+      font-size: 1.35rem;
+      margin: 0 0 .4rem;
+    }
+
+    .split-text {
+      margin: 0 0 1rem;
+      font-size: .9rem;
+      color: var(--text-muted);
+    }
+
+    .mini-metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: .7rem;
+      font-size: .8rem;
+    }
+
+    .mini-metric {
+      border-radius: 999px;
+      padding: .25rem .7rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(129,140,248,0.7);
+      color: #e5e7eb;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonial-card {
+      background: radial-gradient(circle at top, rgba(30,64,175,0.9), rgba(15,23,42,0.98));
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.25rem 1.3rem;
+      border: 1px solid rgba(129,140,248,0.8);
+      box-shadow: var(--shadow-card);
+      font-size: .88rem;
+      color: #e5e7eb;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      margin-top: .7rem;
+    }
+
+    .testimonial-role {
+      font-size: .78rem;
+      color: #c7d2fe;
+    }
+
+    /* PRICING */
+
+    .pricing-section {
+      background: radial-gradient(circle at top, rgba(15,23,42,0.98), rgba(15,23,42,1));
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1.6rem;
+    }
+
+    .pricing-card {
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.4rem;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(75,85,99,0.9);
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      box-shadow: var(--shadow-card);
+      font-size: .9rem;
+    }
+
+    .pricing-card.best {
+      background: radial-gradient(circle at 0 0, #4f46e5, #0b1120);
+      border-color: rgba(129,140,248,0.9);
+      box-shadow: 0 30px 70px rgba(15,23,42,1);
+      transform: translateY(-4px);
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      border-radius: 999px;
+      padding: .14rem .6rem;
+      font-size: .72rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(191,219,254,0.7);
+    }
+
+    .pricing-name {
+      font-weight: 600;
+      font-size: .98rem;
+    }
+
+    .pricing-price {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .pricing-period {
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: .5rem 0 1rem;
+      font-size: .86rem;
+      color: var(--text-soft);
+    }
+
+    .pricing-features li {
+      display: flex;
+      gap: .4rem;
+      align-items: flex-start;
+      margin-bottom: .35rem;
+    }
+
+    .check {
+      font-size: .9rem;
+      margin-top: .15rem;
+    }
+
+    .pricing-note {
+      margin-top: 1rem;
+      font-size: .8rem;
+      text-align: center;
+      color: var(--text-soft);
+    }
+
+    /* DOWNLOAD CTA */
+
+    .download-section {
+      background: radial-gradient(circle at top, rgba(37,99,235,0.4), rgba(15,23,42,0.98));
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem;
+      margin-top: 1.2rem;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .7rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(191,219,254,0.6);
+      background: rgba(15,23,42,0.9);
+      font-size: .82rem;
+      font-weight: 500;
+      box-shadow: 0 16px 38px rgba(15,23,42,0.9);
+    }
+
+    .store-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 20% 0, #38bdf8, #4f46e5);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      max-width: 1120px;
+      margin: 2.4rem auto 1.4rem;
+      padding: 1.2rem 1.5rem 0;
+      border-top: 1px solid rgba(75,85,99,0.8);
+      font-size: .78rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: .6rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .header-inner { padding-inline: 1rem; }
+      .nav { display: none; }
+
+      .hero-inner {
+        grid-template-columns: minmax(0,1fr);
+        padding: 1.9rem 1.6rem 2.1rem;
+      }
+
+      .hero-right { order: -1; }
+      .hero-feature-row {
+        grid-template-columns: minmax(0,1fr);
+        padding-inline: .2rem;
+      }
+
+      .hero { padding-inline: 1rem; }
+
+      .cards-3 { grid-template-columns: minmax(0,1fr); }
+      .cards-2 { grid-template-columns: minmax(0,1fr); }
+
+      .split { grid-template-columns: minmax(0,1fr); }
+
+      .pricing-grid { grid-template-columns: minmax(0,1fr); }
+
+      .download-grid { grid-template-columns: minmax(0,1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title { font-size: 1.9rem; }
+      .section { padding-inline: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-logo">
+            <!-- Usa tu imagen como alex-avatar.png -->
+            <img src="alex-avatar.png" alt="Alex avatar" />
+          </div>
+          <div>
+            <div class="brand-text-title">Global English App</div>
+            <div class="brand-text-sub">Aprende inglés con tu tutor IA</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#caracteristicas">Funciones</a>
+          <a href="#alex">Tutor IA</a>
+          <a href="#pronunciacion">Pronunciación</a>
+          <a href="#examen">Examen Pro</a>
+          <a href="#precios">Precios</a>
+          <button class="btn btn-ghost" onclick="document.getElementById('descarga').scrollIntoView({behavior:'smooth'})">
+            Probar gratis
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-left">
+            <div class="badge">
+              <span class="badge-dot"></span>
+              <span class="strong">Nuevo</span> · Plataforma SaaS para aprender inglés con IA
+            </div>
+            <h1 class="hero-title">
+              Aprende inglés con tu <span class="accent">tutor IA personal</span> Alex
+            </h1>
+            <p class="hero-subtitle">
+              Domina conversación, pronunciación y gramática con una app profesional que combina IA, simulacros tipo TOEFL/IELTS y dashboards de progreso.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="document.getElementById('descarga').scrollIntoView({behavior:'smooth'})">
+                Comenzar gratis
+              </button>
+              <button class="btn btn-soft" onclick="document.getElementById('precios').scrollIntoView({behavior:'smooth'})">
+                Ver planes y precios
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span>⚡ <strong>Test de nivel</strong> en menos de 5 minutos</span>
+              <span>•</span>
+              <span>🎧 Chat, speaking, listening y vocabulario real</span>
+              <span>•</span>
+              <span>📈 Progreso semanal con reportes claros</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-illustration">
+              <div class="hero-illustration-top">
+                <div class="hero-illustration-user">
+                  <div class="hero-illustration-avatar">
+                    <img src="alex-avatar.png" alt="Alex, tutor virtual" />
+                  </div>
+                  <div>
+                    <div class="hero-illustration-name">Alex</div>
+                    <div class="hero-tagline">AI English Tutor</div>
+                  </div>
+                </div>
+                <div class="hero-tagline">B1 · Conversación pro</div>
+              </div>
+
+              <div class="hero-chat-card">
+                <div class="hero-bubble alex">
+                  Hi! I’m Alex. I’ll help you improve your English step by step. 🚀
+                </div>
+                <div class="hero-bubble user">
+                  I want to feel more confident in meetings.
+                </div>
+                <div class="hero-bubble alex">
+                  Perfect. Let’s practice real work situations and interviews together.
+                </div>
+                <div class="hero-bubble alex">
+                  <span class="hero-typing">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini features debajo del hero -->
+        <div class="hero-feature-row" id="caracteristicas">
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">💬</div>
+            <div class="hero-feature-title">AI-Powered Chat</div>
+            <div class="hero-feature-text">
+              Practica diálogo natural con Alex, recibe correcciones gramaticales, sugerencias de vocabulario y frases más avanzadas adaptadas a tu nivel.
+            </div>
+          </div>
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">🎧</div>
+            <div class="hero-feature-title">Interactive Practice</div>
+            <div class="hero-feature-text">
+              Ejercicios de listening, speaking y lectura con tarjetas animadas, audios nativos y escenarios reales de trabajo, viajes y estudios.
+            </div>
+          </div>
+          <div class="hero-feature-card">
+            <div class="hero-feature-icon">📈</div>
+            <div class="hero-feature-title">Progress Dashboards</div>
+            <div class="hero-feature-text">
+              Paneles de progreso que muestran tu nivel aproximado, habilidades fuertes, puntos a mejorar y tu racha de estudio semana a semana.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: ¿POR QUÉ GLOBAL ENGLISH APP? -->
+      <section class="section">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-eyebrow">Plataforma SaaS completa</div>
+            <h2 class="section-title">Todo lo que necesitas para dominar el inglés</h2>
+            <p class="section-subtitle">
+              Global English App integra IA, práctica guiada y evaluación profesional en un solo lugar, diseñado para hispanohablantes que quieren resultados medibles.
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🤖</div>
+                <div class="card-title">Tutor IA 24/7</div>
+              </div>
+              <p class="card-text">
+                Conversa con Alex a cualquier hora. Pregunta dudas, practica entrevistas, simula reuniones y recibe feedback en tiempo real.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Respuestas adaptadas a tu nivel (A1–C1).</span></li>
+                <li><span class="bullet-dot"></span><span>Correcciones amables, con ejemplos y alternativas.</span></li>
+                <li><span class="bullet-dot"></span><span>Modo texto y modo voz para hablar directamente.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🔊</div>
+                <div class="card-title">Pronunciación avanzada</div>
+              </div>
+              <p class="card-text">
+                Graba tu voz, compara con la pronunciación nativa y recibe un puntaje detallado por palabra, ritmo y entonación.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Evaluación del 0 al 100 por frase.</span></li>
+                <li><span class="bullet-dot"></span><span>Detección de sonidos claves difíciles para hispanohablantes.</span></li>
+                <li><span class="bullet-dot"></span><span>Recomendaciones específicas para mejorar.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🎓</div>
+                <div class="card-title">Simulacros tipo TOEFL/IELTS</div>
+              </div>
+              <p class="card-text">
+                Practica con exámenes serios de Reading, Listening, Speaking y Writing, con puntajes y comentarios automáticos.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Enfoque en estructuras usadas en exámenes internacionales.</span></li>
+                <li><span class="bullet-dot"></span><span>Control de tiempo y reportes de cada intento.</span></li>
+                <li><span class="bullet-dot"></span><span>Ideal para medir tu nivel real antes de un examen oficial.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO DEMO -->
+      <section class="section">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-eyebrow">Demo en acción</div>
+            <h2 class="section-title">Mira cómo se ve tu aprendizaje dentro de la app</h2>
+            <p class="section-subtitle">
+              Usa este espacio para incrustar el video que generes en Sora / Runway / YouTube mostrando el flujo: test de nivel, chat con Alex, pronunciación y examen.
+            </p>
+          </div>
+
+          <div class="video-wrapper">
+            <div class="video-placeholder">
+              <div class="video-badge">🎥 Video demo de Global English App</div>
+              <p>
+                Aquí puedes incrustar tu iframe de YouTube o un tag &lt;video&gt; con el demo oficial.
+              </p>
+              <p style="font-size:.84rem; color:#c7d2fe; max-width:32rem; margin:0.8rem auto 0;">
+                Guion sugerido: Alex se presenta, se muestra un chat corrigiendo frases, un ejercicio de pronunciación con puntaje, un simulacro tipo TOEFL y el dashboard con tu progreso.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TUTOR IA ALEX -->
+      <section class="section" id="alex">
+        <div class="section-inner">
+          <div class="split">
+            <div>
+              <div class="tag">Tutor IA</div>
+              <h3 class="split-title">Alex: el profesor que nunca se cansa de explicarte</h3>
+              <p class="split-text">
+                Alex adapta su lenguaje a tu nivel, te propone ejemplos útiles según tu objetivo (trabajo, estudios, viajes) y te motiva con retos semanales.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Practica presentaciones, correos, entrevistas y reuniones.</span></li>
+                <li><span class="bullet-dot"></span><span>Reescribe tus frases con versiones más naturales y profesionales.</span></li>
+                <li><span class="bullet-dot"></span><span>Recibe tareas cortas que puedes hacer en menos de 10 minutos al día.</span></li>
+              </ul>
+              <div class="mini-metric-row">
+                <div class="mini-metric">+100 diálogos prácticos preconfigurados</div>
+                <div class="mini-metric">Feedback al instante</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">💬</div>
+                <div class="card-title">Ejemplo de conversación con Alex</div>
+              </div>
+              <p class="card-text">
+                Así se vería un ejercicio para practicar cómo hablar de tu trabajo en una entrevista:
+              </p>
+              <p style="font-size:.86rem; color:#e5e7eb;">
+                <strong>Alex:</strong> “Tell me about your current role. What do you do on a daily basis?”
+              </p>
+              <p style="font-size:.86rem; color:#e5e7eb;">
+                <strong>Estudiante:</strong> “I work in an office. I send emails and make calls.”
+              </p>
+              <p style="font-size:.86rem; color:#e5e7eb;">
+                <strong>Alex:</strong> “Nice! You can also say:
+                <em>‘I handle client emails, make follow-up calls and coordinate daily tasks with my team.’</em>”
+              </p>
+              <p style="font-size:.82rem; color:var(--text-soft); margin-top:.6rem;">
+                Feedback: “Great structure. Next step: add one concrete example of a recent project you worked on.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRONUNCIACIÓN -->
+      <section class="section" id="pronunciacion">
+        <div class="section-inner">
+          <div class="split">
+            <div class="card">
+              <div class="tag">Pronunciación Pro</div>
+              <h3 class="split-title">Haz que tu inglés suene natural, no robótico</h3>
+              <p class="split-text">
+                Graba frases, recibe un puntaje de pronunciación y descubre exactamente en qué sonidos necesitas trabajar para sonar más fluido.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Comparación con audio nativo de referencia.</span></li>
+                <li><span class="bullet-dot"></span><span>Puntaje global y por palabra clave.</span></li>
+                <li><span class="bullet-dot"></span><span>Consejos sobre ritmo, entonación y linking.</span></li>
+              </ul>
+              <p style="font-size:.82rem; color:var(--text-soft); margin-top:.6rem;">
+                Incluido en <strong>Global English PRO</strong> con práctica ilimitada y estadísticas semanales.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🎙️</div>
+                <div class="card-title">Ejemplo de ejercicio de pronunciación</div>
+              </div>
+              <p class="card-text">
+                Frase trabajada:
+                <strong>“I would like to schedule a meeting for tomorrow morning.”</strong>
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Puntaje general: <strong>92%</strong> 🔊</span></li>
+                <li><span class="bullet-dot"></span><span>Feedback: “Excelente ritmo. Revisa la ‘r’ en <em>morning</em> y el sonido de ‘schedule’.”</span></li>
+                <li><span class="bullet-dot"></span><span>Palabras a reforzar: <strong>schedule, morning</strong>.</span></li>
+              </ul>
+              <div class="mini-metric-row">
+                <div class="mini-metric">Historial de intentos por frase</div>
+                <div class="mini-metric">Gráficas de mejora semanal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAMEN PRO & PROGRESO -->
+      <section class="section" id="examen">
+        <div class="section-inner">
+          <div class="split">
+            <div class="card">
+              <div class="tag">Examen Pro</div>
+              <h3 class="split-title">Simulacros tipo TOEFL/IELTS con puntaje real</h3>
+              <p class="split-text">
+                Evalúa tu nivel con pruebas completas de Reading, Listening, Speaking y Writing que imitan la estructura de exámenes internacionales.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Temporizador y secciones cronometradas.</span></li>
+                <li><span class="bullet-dot"></span><span>Corrección automática en Reading/Listening.</span></li>
+                <li><span class="bullet-dot"></span><span>Feedback con IA en Speaking/Writing.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Ejemplo de resultados de un simulacro</div>
+              </div>
+              <p style="font-size:.86rem; color:#e5e7eb; margin-bottom:.3rem;">
+                Reading: <strong>82</strong> · Listening: <strong>88</strong>
+              </p>
+              <p style="font-size:.86rem; color:#e5e7eb; margin-bottom:.3rem;">
+                Speaking: <strong>76</strong> · Writing: <strong>80</strong>
+              </p>
+              <p style="font-size:.86rem; color:#e5e7eb; margin-bottom:.6rem;">
+                Puntaje total: <strong>81/100</strong>
+              </p>
+              <p style="font-size:.84rem; color:var(--text-soft);">
+                Alex: “Tu comprensión general es muy sólida. En Speaking y Writing, practica organizar tus ideas en 3 partes: introducción, desarrollo y cierre. Estás muy cerca de un nivel B2 alto.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Progreso / dashboards -->
+          <div class="section-header" style="margin-top:2.6rem; margin-bottom:1.6rem;">
+            <div class="section-eyebrow">Progreso</div>
+            <h2 class="section-title">Ve tu avance como si fuera un panel de métricas</h2>
+            <p class="section-subtitle">
+              Sigue tu racha, tu nivel aproximado, tus mejoras por habilidad y los objetivos semanales que Alex te propone.
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🔥</div>
+                <div class="card-title">Racha de estudio</div>
+              </div>
+              <p class="card-text">
+                Mantén tu motivación con una racha visual y recordatorios inteligentes para que no rompas la cadena.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Racha diaria y semanal.</span></li>
+                <li><span class="bullet-dot"></span><span>Notificaciones cuando estás a punto de perder tu racha.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">📈</div>
+                <div class="card-title">Nivel estimado</div>
+              </div>
+              <p class="card-text">
+                Estimación continua de tu nivel (A1–C1) usando resultados de ejercicios, simulacros y desempeño en el chat.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Distribución por habilidades: speaking, listening, reading, writing.</span></li>
+                <li><span class="bullet-dot"></span><span>Recomendaciones de qué practicar cada semana.</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">Objetivos personalizados</div>
+              </div>
+              <p class="card-text">
+                Elige objetivos como “trabajo”, “viajes” o “examen oficial” y recibe rutas de estudio adaptadas.
+              </p>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Mini metas semanales fáciles de cumplir.</span></li>
+                <li><span class="bullet-dot"></span><span>Resumen semanal con logros y próximos pasos.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIOS -->
+      <section class="section">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-eyebrow">Historias reales</div>
+            <h2 class="section-title">Lo que dicen quienes ya practican con Alex</h2>
+          </div>
+
+          <div class="cards-3">
+            <div class="testimonial-card">
+              “Por fin siento que practico inglés de verdad. Alex corrige exactamente lo que digo mal y me da frases que puedo usar en el trabajo.”
+              <div class="testimonial-name">María, 28</div>
+              <div class="testimonial-role">Analista de datos</div>
+            </div>
+
+            <div class="testimonial-card">
+              “Usé el módulo de Examen Pro antes de rendir un TOEFL y el puntaje que obtuve en la app fue muy parecido al real.”
+              <div class="testimonial-name">Jorge, 24</div>
+              <div class="testimonial-role">Estudiante universitario</div>
+            </div>
+
+            <div class="testimonial-card">
+              “Me encanta la parte de pronunciación. Grabas, comparas y ves cómo tu puntuación sube semana a semana.”
+              <div class="testimonial-name">Lucía, 31</div>
+              <div class="testimonial-role">Profesional de marketing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRECIOS -->
+      <section class="section pricing-section" id="precios">
+        <div class="section-inner">
+          <div class="section-header">
+            <div class="section-eyebrow">Planes</div>
+            <h2 class="section-title">Elige cómo quieres desbloquear Global English PRO</h2>
+            <p class="section-subtitle">
+              Puedes empezar gratis y luego pasar a un plan PRO mensual o anual. Ajusta los precios reales según tu estrategia comercial.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <div class="pricing-name">Free</div>
+              <div class="pricing-price">S/ 0</div>
+              <div class="pricing-period">Para probar la plataforma</div>
+              <ul class="pricing-features">
+                <li><span class="check">•</span><span>Test de nivel inicial.</span></li>
+                <li><span class="check">•</span><span>Chat con Alex con límite diario.</span></li>
+                <li><span class="check">•</span><span>Algunas lecciones básicas desbloqueadas.</span></li>
+                <li><span class="check">•</span><span>1 práctica de pronunciación al día.</span></li>
+              </ul>
+              <button class="btn btn-soft" onclick="document.getElementById('descarga').scrollIntoView({behavior:'smooth'})">
+                Probar gratis
+              </button>
+            </div>
+
+            <div class="pricing-card best">
+              <div class="pricing-badge">Más recomendado</div>
+              <div class="pricing-name">Anual PRO</div>
+              <div class="pricing-price">S/ 0</div>
+              <div class="pricing-period">Mejor relación valor / inversión</div>
+              <ul class="pricing-features">
+                <li><span class="check">✓</span><span>Chat ilimitado con Alex (texto + voz).</span></li>
+                <li><span class="check">✓</span><span>Pronunciación Pro ilimitada.</span></li>
+                <li><span class="check">✓</span><span>Simulacros tipo TOEFL/IELTS ilimitados.</span></li>
+                <li><span class="check">✓</span><span>Acceso a todos los módulos y niveles.</span></li>
+                <li><span class="check">✓</span><span>Reportes detallados y soporte prioritario.</span></li>
+              </ul>
+              <button class="btn btn-primary">
+                Quiero Global English PRO
+              </button>
+            </div>
+
+            <div class="pricing-card">
+              <div class="pricing-name">Mensual PRO</div>
+              <div class="pricing-price">S/ 0</div>
+              <div class="pricing-period">Ideal para empezar sin compromiso</div>
+              <ul class="pricing-features">
+                <li><span class="check">✓</span><span>Todo el contenido PRO, mes a mes.</span></li>
+                <li><span class="check">✓</span><span>Perfecto para probar el sistema completo.</span></li>
+              </ul>
+              <button class="btn btn-soft">
+                Empezar con Mensual PRO
+              </button>
+            </div>
+          </div>
+
+          <div class="pricing-note">
+            *Reemplaza los valores “S/ 0” por los precios que definas para tus planes.  
+            Puedes añadir también promociones, becas o códigos de descuento especiales.
+          </div>
+        </div>
+      </section>
+
+      <!-- DESCARGA -->
+      <section class="section download-section" id="descarga">
+        <div class="section-inner">
+          <div class="download-grid">
+            <div>
+              <div class="section-eyebrow">Empieza ahora</div>
+              <h2 class="section-title">Lleva a Alex contigo a tu móvil o laptop</h2>
+              <p class="section-subtitle" style="text-align:left; max-width:30rem;">
+                Usa Global English App en tu celular (Android / iOS) o en la versión web. Haz tu test de nivel, define tu objetivo y empieza a practicar con tu tutor IA.
+              </p>
+              <div class="store-buttons">
+                <div class="store-btn">
+                  <div class="store-icon"></div>
+                  <div>
+                    <div style="font-size:.7rem; color:#c7d2fe;">Disponible pronto en</div>
+                    <div>Google Play</div>
+                  </div>
+                </div>
+
+                <div class="store-btn">
+                  <div class="store-icon"></div>
+                  <div>
+                    <div style="font-size:.7rem; color:#c7d2fe;">Disponible pronto en</div>
+                    <div>App Store</div>
+                  </div>
+                </div>
+
+                <div class="store-btn">
+                  <div class="store-icon"></div>
+                  <div>
+                    <div style="font-size:.7rem; color:#c7d2fe;">Usa la versión</div>
+                    <div>Web / Desktop</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🚀</div>
+                <div class="card-title">Cómo empezar en 4 pasos</div>
+              </div>
+              <ol style="margin:0; padding-left:1.2rem; font-size:.86rem; color:var(--text-soft);">
+                <li>Descarga la app o entra a la versión web.</li>
+                <li>Crea tu cuenta y realiza el test de nivel inicial con Alex.</li>
+                <li>Elige tu objetivo: trabajo, viajes, estudios o examen oficial.</li>
+                <li>Empieza a practicar conversación, pronunciación y simulacros cada semana.</li>
+              </ol>
+              <p style="margin-top:.8rem; font-size:.84rem; color:var(--text-soft);">
+                Cada día que practicas es un día más cerca de hablar inglés con seguridad y confianza.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>© <span id="year"></span> Global English App. Todos los derechos reservados.</span>
+      <span>Diseñada para estudiantes y profesionales de Latinoamérica.</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
